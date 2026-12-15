@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THIEN SYSTEM - PREMIUM</title>
+    <script src="https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@3/dist/fp.min.js"></script>
+    <style>        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+        body {
+            background-color: #050505; color: #fff; min-height: 100vh; padding: 20px;
+            background-image: url('https://cdn.phototourl.com/anon/2026-12-13-b59226b9-46d0-418f-b83b-e4ea8e53ded9.gif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: -1; }
+
+        #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s; }
+        #splash img { width: 80%; max-width: 400px; }
+        #welcome-gif { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 9998; flex-direction: column; }
+        #welcome-gif img { width: 80%; max-width: 400px; border-radius: 15px; box-shadow: 0 0 30px #00ff88; }
+
+        #login-box { background: rgba(10,15,12,0.9); border: 1px solid #00ff88; border-radius: 20px; width: 100%; max-width: 400px; padding: 30px; box-shadow: 0 0 40px rgba(0,255,136,0.2); backdrop-filter: blur(10px); text-align: center; margin-bottom: 20px; }
+        .logo-text { font-size: 28px; font-weight: 900; color: #fff; text-transform: uppercase; text-shadow: 0 0 15px #00ff88; margin-bottom: 10px; }
+        .logo-text span { color: #00ff88; }
+        .device-id { font-size: 10px; color: #888; margin-bottom: 15px; word-break: break-all; }
+        input[type="text"] { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: #00ff88; border-radius: 8px; margin-bottom: 15px; text-align: center; font-weight: bold; text-transform: uppercase; outline: none; }
+        .btn { width: 100%; padding: 15px; background: #00ff88; color: #000; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-transform: uppercase; font-size: 16px; }
+        .error { color: #ff3333; font-size: 13px; margin-top: 10px; font-weight: bold; min-height: 15px; }
+
+        .contact-box { background: rgba(10,15,12,0.9); border: 1px solid #333; border-radius: 12px; width: 100%; max-width: 400px; padding: 15px; text-align: center; }
+        .contact-box h3 { color: #00ff88; font-size: 16px; margin-bottom: 10px; }
+        .contact-box img { width: 100%; max-width: 250px; border-radius: 8px; border: 1px solid #00ff88; margin-bottom: 10px; }
+        .contact-box p { color: #fff; font-weight: bold; font-size: 14px; }
+
+        #tool-box { display: none; width: 100%; max-width: 420px; background: rgba(15,20,25,0.95); border-radius: 20px; border: 1px solid #333; padding: 20px; box-shadow: 0 0 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px); margin-bottom: 20px; }
+        .user-info { display: flex; justify-content: space-between; align-items: center; background: #111a22; border: 1px solid #00ff88; border-radius: 8px; padding: 10px 15px; margin-bottom: 20px; font-size: 12px; }
+        .user-info span { color: #00ff88; font-weight: bold; }
+        .section { margin-bottom: 25px; }
+        .section-header { color: #00aaff; font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+        .section-title { font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        .source-box { border: 1px dashed #00aaff; border-radius: 10px; padding: 30px; text-align: center; cursor: pointer; background: rgba(0,170,255,0.05); transition: 0.3s; }
+        .source-box:hover { background: rgba(0,170,255,0.1); }
+        .file-info { color: #00ff88; font-size: 12px; margin-top: 10px; font-weight: bold; word-break: break-all; }
+
+        .preset-btn { display: flex; align-items: center; gap: 15px; background: #111a22; border: 1px solid #223344; padding: 15px; border-radius: 10px; cursor: pointer; margin-bottom: 10px; transition: 0.3s; }
+        .preset-btn:hover { border-color: #00aaff; background: #16222e; }
+        .preset-icon { font-size: 24px; }
+        .preset-text { text-align: left; }
+        .preset-title { color: #fff; font-weight: bold; font-size: 14px; text-transform: uppercase; }
+        .preset-sub { color: #668899; font-size: 12px; margin-top: 3px; }
+
+        .btn-download { display: none; width: 100%; padding: 16px; background: linear-gradient(90deg,#00ff88,#00cc66); color: #000; border: none; border-radius: 10px; font-size: 16px; font-weight: 900; text-transform: uppercase; cursor: pointer; margin-top: 15px; text-align: center; text-decoration: none; box-shadow: 0 4px 15px rgba(0,255,136,0.3); }
+        input[type="file"] { display: none; }
+
+        #stolen-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; color: red; display: none; justify-content: center; align-items: center; z-index: 99999; font-size: 24px; font-weight: bold; text-align: center; padding: 20px; }
+
+        /* TAB QUẢN LÝ */
+        .tab-bar { display: flex; margin-bottom: 15px; border-bottom: 1px solid #333; }
+        .tab-btn { flex: 1; padding: 10px; background: transparent; border: none; color: #888; font-weight: bold; cursor: pointer; font-size: 13px; text-transform: uppercase; }
+        .tab-btn.active { color: #00ff88; border-bottom: 2px solid #00ff88; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .manage-row { display: flex; justify-content: space-between; align-items: center; background: #111a22; border: 1px solid #223344; border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 11px; }
+        .manage-row span { color: #00ff88; word-break: break-all; }
+        .btn-mini { padding: 6px 10px; background: #ff3333; color: #fff; border: none; border-radius: 5px; font-size: 11px; font-weight: bold; cursor: pointer; }
+        .btn-mini.logout { background: #ffaa00; color: #000; }
+        .btn-mini:disabled { background: #444; color: #888; }
+    </style>
+</head><body>
+
+<div id="stolen-screen">LỖI BẢO MẬT: WEB ĐÃ BỊ ĐÁNH CẮP!</div>
+<div id="splash"><img src="https://cdn.phototourl.com/anon/2026-12-13-365970ad-c8a7-40de-9fb6-d2e57c8254ab.gif"></div>
+<div id="welcome-gif"><img src="https://cdn.imagetourls.com/uploads/tyImg/13ynnAVRu.gif" alt="Welcome"></div>
+
+<div id="login-box">
+    <div class="logo-text">THIEN <span>MOD</span></div>
+    <div class="device-id" id="deviceIdDisplay">ID Thiết bị: Đang tải...</div>
+    <input type="text" id="keyInput" placeholder="NHẬP KEY BẢN QUYỀN...">
+    <button class="btn" onclick="checkKey()">XÁC THỰC KEY</button>
+    <div class="error" id="errorMsg"></div>
+</div>
+
+<div class="contact-box" id="contact-box">
+    <h3>MUA KEY LIÊN HỆ ZALO</h3>
+    <img src="https://cdn.phototourl.com/member/2026-12-13-3ed6d4bc-1f6b-459b-bc95-cbffabda2a6f.jpg" alt="QR Zalo">
+    <p>SĐT: 84355799773</p>
+</div>
+
+<div id="tool-box">
+    <div class="user-info">
+        <div>KEY: <span id="currentKeyText">...</span></div>
+        <div>HẠN: <span id="keyExpireText">...</span></div>
+    </div>
+
+    <!-- TAB BAR -->
+    <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab(0)">TOOL</button>
+        <button class="tab-btn" onclick="switchTab(1)">QUẢN LÝ</button>
+    </div>
+
+    <!-- TAB 1: TOOL -->
+    <div class="tab-content active" id="tab-0">
+        <div class="section">
+            <div class="section-header">01 / SOURCE</div>
+            <div class="section-title">📁 Chọn file gốc</div>
+            <div class="source-box" onclick="document.getElementById('fileInput').click()">
+                <div style="font-size: 24px; color: #00aaff; margin-bottom: 10px;">📄</div>
+                <div style="font-weight: bold;">Chọn file gốc</div>
+                <div id="fileInfo" class="file-info">Chưa chọn file</div>
+            </div>
+            <input type="file" id="fileInput" onchange="handleFileSelect(event)">
+        </div>
+
+        <div class="section">
+            <div class="section-header">02 / PRESETS</div>
+            <div class="section-title">📦 NẠP MẪU HEX</div>
+
+            <div class="preset-btn" onclick="patchFeature('Aimlock')"><div class="preset-icon">🎯</div><div class="preset-text"><div class="preset-title">AIMLOCK</div><div class="preset-sub">Ghim đầu địch</div></div></div>
+            <div class="preset-btn" onclick="patchFeature('AimBung')"><div class="preset-icon">🛰️</div><div class="preset-text"><div class="preset-title">AIM BỤNG</div><div class="preset-sub">Ghim thân địch</div></div></div>
+            <div class="preset-btn" onclick="patchFeature('MagicBullet')"><div class="preset-icon">✨</div><div class="preset-text"><div class="preset-title">MAGIC BULLET</div><div class="preset-sub">Đạn xuyên tường</div></div></div>
+            <div class="preset-btn" onclick="patchFeature('AimDrag')"><div class="preset-icon">💥</div><div class="preset-text"><div class="preset-title">AIM DRAG</div><div class="preset-sub">Kéo tâm bắn</div></div></div>
+            <div class="preset-btn" onclick="patchFeature('DauXuongCu')"><div class="preset-icon">👤</div><div class="preset-text"><div class="preset-title">ĐẦU XUỐNG CU</div><div class="preset-sub">Patch 2 vị trí</div></div></div>
+            <div class="preset-btn" onclick="patchFeature('AimNeck')"><div class="preset-icon">🦒</div><div class="preset-text"><div class="preset-title">AIM NECK</div><div class="preset-sub">Ghim cổ</div></div></div>
+            <div class="preset-btn" onclick="patchFeature('AimNeckNguc')"><div class="preset-icon">🫁</div><div class="preset-text"><div class="preset-title">AIM NECK + NGỰC</div><div class="preset-sub">Ghim cổ và ngực</div></div></div>
+            <div class="preset-btn" onclick="patchFeature('AimCoDai')"><div class="preset-icon">🦕</div><div class="preset-text"><div class="preset-title">AIM CỔ DÀI</div><div class="preset-sub">Patch 3 vị trí</div></div></div>
+        </div>
+
+        <a id="downloadBtn" class="btn-download">TẢI FILE ĐÃ PATCH</a>
+    </div>
+
+    <!-- TAB 2: QUẢN LÝ -->
+    <div class="tab-content" id="tab-1">
+        <div class="section-header">THIẾT BỊ ĐANG SỬ DỤNG</div>
+        <div id="deviceListBox"></div>
+        <button class="btn-mini logout" style="width:100%; margin-top:10px; padding:12px; font-size:13px;" onclick="logoutDevice()">ĐĂNG XUẤT THIẾT BỊ NÀY</button>
+    </div>
+</div>
+
+<script>
+// ==========================================
+// BẢO MẬT: CHỈ HIỆN LỖI KHI BỊ CHẠM VÀO WEB
+// ==========================================
+let stolen = false;
+function triggerStolen() {
+    if (stolen) return;
+    stolen = true;
+    const el = document.getElementById('stolen-screen');
+    if (el) el.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+document.addEventListener('contextmenu', e => { e.preventDefault(); triggerStolen(); });
+document.addEventListener('keydown', e => {
+    if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && [73,74,67].includes(e.keyCode)) || (e.ctrlKey && [85,83].includes(e.keyCode))) {
+        e.preventDefault();
+        triggerStolen();
+        return false;
+    }
+});
+if (window.top !== window.self) triggerStolen();
+document.addEventListener('dragstart', e => { e.preventDefault(); triggerStolen(); });
+let devtoolsOpen = false;
+setInterval(() => {
+    if (!devtoolsOpen && (window.outerWidth - window.innerWidth > 160 || window.outerHeight - window.innerHeight > 160)) {
+        devtoolsOpen = true;
+        triggerStolen();
+    }
+}, 1000);
+
+// ==========================================
+// CẤU HÌNH API MỚI
+// ==========================================
+const API_URL = "https://baomatvua.onrender.com";
+
+const SEARCH_HEX = "31 69 74 EB 47 7B 5A BD AE 57 66 BB 5C 1F 48 BA 1B C0 CF 3B 9C FB 28 3D A2 B1 17 BD E4 99 7F 3F 04 00 80 3F 00 00 80 3F FE FF 7F 3F 10 00 00 00 62 6F 6E 65 5F 4C 65 66 74 5F 57 65 61 70 6F 6E 23 AA A6 B8 46 0A CD 70";
+
+const PATCH_LIST = {
+    'Aimlock': "31 69 74 EB 45 46 9F BE 55 DC 98 BD BD 37 06 B6 00 00 00 00 BF B2 2F 3F 43 32 73 36 66 03 7B 35 76 1C C7 3F 76 1C C7 3F 76 1C C7 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+    'AimBung': "31 69 74 EB 07 91 5A BC 0A 57 66 BB 1E 21 48 BA 2A C2 CF 3B EE A3 42 40 E8 B1 17 3D E3 99 7F 3F 72 1C C7 3F 72 1C C7 3F 72 1C C7 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+    'MagicBullet': "31 69 74 EB 17 0E 74 3F EA 5B 66 BB 10 04 48 BA C6 BF CF 3B 0D FC 28 3D 03 B2 17 BD E5 99 7F 3F 00 00 20 41 00 00 60 41 00 00 20 41 0F 00 00 00 62 6F 6E 65 5F 53 70 69 6E 65 31 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+    'AimDrag': "31 69 74 EB 89 29 C5 BE 16 DC 98 BD BB 82 97 B4 00 00 00 00 BF B2 2F 3F 43 32 73 36 66 03 7B 35 72 1C C7 3F 72 1C C7 3F 72 1C C7 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+    'AimNeck': "31 69 74 EB BD 7D 7A BE 66 8E 81 BB 14 FE CC B1 00 00 00 00 AF EC 2B 40 BD 37 06 B7 93 1A 5A B7 00 00 C0 3F 00 00 C0 3F 00 00 C0 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+    'AimNeckNguc': "31 69 74 EB 48 01 52 BE A0 E1 0D 3D BD 37 06 B6 00 00 00 00 AF EC 6B 40 B5 FE 16 B7 82 A8 7B B7 52 06 9E 3F 52 06 9E 3F 52 06 9E 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+    'DauXuongCu': "30 00 00 00 05 5E 56 BD 42 60 65 3C CE 72 8A BD CF 28 B8 AA 15 EB A8 B4 23 53 E8 3D F5 58 7E 3F 14 AE 87 3F 71 3D CA 3E 3D 0A A7 3F 09 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 6E 78 21 82 24 1A 56 78 DC 2C 3B BD B8 BE 92 BB C2 31 A4 BC 30 7F D3 3C A5 5A B0 BD 8D 93 0F BE 9A 6C 7C 3F FF FF 7F 3F 01 00 80 3F 00 00 80 3F 13 00 00 00",
+    'AimCoDai': "30 00 00 00 C2 C3 36 BD 66 8E 81 BB 14 FE CC B1 CF 28 B8 AA 15 EB A8 B4 23 53 E8 3D F5 58 7E 3F FE FF 7F 3F FE FF 7F 3F 00 00 80 3F 09 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 6E 78 21 82 A1 58 C3 05 DC 2C 3B BD B8 BE 92 BB C2 31 A4 BC 30 7F D3 3C A5 5A B0 BD 8D 93 0F BE 9A 6C 7C 3F FF FF 7F 3F 01 00 80 3F 00 00 80 3F 13 00 00 00"
+};
+
+const _hexToBytes = hex => new Uint8Array(hex.replace(/\s+/g,'').match(/.{1,2}/g).map(b => parseInt(b,16)));
+
+function findPattern(bytes, searchBytes) {
+    for (let i = 0; i <= bytes.length - searchBytes.length; i++) {
+        let match = true;
+        for (let j = 0; j < searchBytes.length; j++) {
+            if (bytes[i+j] !== searchBytes[j]) { match = false; break; }
+        }
+        if (match) return i;
+    }
+    return -1;
+}
+
+function fmtTime(ms) {
+    if (ms <= 0) return "Hết hạn";
+    const d = Math.floor(ms / 864e5);
+    const h = Math.floor((ms % 864e5) / 36e5);
+    const m = Math.floor((ms % 36e5) / 6e4);
+    const s = Math.floor((ms % 6e4) / 1e3);
+    return `${d}d ${h}h ${m}m ${s}s`;
+}
+
+let fileBuf = null, fileName = "", devId = null, curKey = "", timer = null;
+
+// TAB
+function switchTab(idx) {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i === idx));
+    document.querySelectorAll('.tab-content').forEach((c,i) => c.classList.toggle('active', i === idx));
+}
+
+// Lấy vân tay + auto login
+(async () => {
+    try {
+        const fp = await (await FingerprintJS.load()).get();
+        devId = fp.visitorId;
+        document.getElementById('deviceIdDisplay').innerText = "ID Thiết bị: " + devId;
+
+        const sk = localStorage.getItem("THIEN_AUTO_LOGIN");
+        if (sk) {
+            document.getElementById('keyInput').value = sk;
+            checkKey(true);
+        }
+    } catch (e) {
+        document.getElementById('deviceIdDisplay').innerText = "ID Thiết bị: Lỗi";
+    }
+})();
+
+async function checkKey(auto = false) {
+    const k = document.getElementById('keyInput').value.trim().toUpperCase();
+    const err = document.getElementById('errorMsg');
+
+    if (!k) return err.innerText = "Vui lòng nhập Key!";
+    if (!k.startsWith("THIEN")) return err.innerText = "Key phải bắt đầu bằng THIEN!";
+    if (!devId) return err.innerText = "Đang lấy mã thiết bị...";
+
+    if (!auto) err.innerText = "Đang kiểm tra...";
+
+    try {
+        const res = await fetch(`${API_URL}/auth`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key: k, fingerprint: devId })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            curKey = k;
+            localStorage.setItem("THIEN_AUTO_LOGIN", curKey);
+            document.getElementById('currentKeyText').innerText = curKey;
+
+            if (!auto) {
+                document.getElementById('welcome-gif').style.display = 'flex';
+                setTimeout(() => {
+                    document.getElementById('welcome-gif').style.display = 'none';
+                    document.getElementById('login-box').style.display = 'none';
+                    document.getElementById('contact-box').style.display = 'none';
+                    document.getElementById('tool-box').style.display = 'block';
+                }, 2000);
+            } else {
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('contact-box').style.display = 'none';
+                document.getElementById('tool-box').style.display = 'block';
+            }
+
+            if (timer) clearInterval(timer);
+            timer = setInterval(() => {
+                const rem = data.expireAt - Date.now();
+                document.getElementById('keyExpireText').innerText = fmtTime(rem);
+                if (rem <= 0) {
+                    clearInterval(timer);
+                    alert("⚠️ Key đã hết hạn!");
+                    localStorage.removeItem("THIEN_AUTO_LOGIN");
+                    location.reload();
+                }
+            }, 1000);
+        } else {
+            if (auto) {
+                localStorage.removeItem("THIEN_AUTO_LOGIN");
+                return;
+            }
+            err.innerText = data.message;
+        }
+    } catch (e) {
+        err.innerText = "Lỗi kết nối Server! Đợi 30s khởi động lại rồi thử.";
+    }
+}
+
+function handleFileSelect(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    fileName = f.name;
+    const r = new FileReader();
+    r.onload = ev => {
+        fileBuf = ev.target.result;
+        document.getElementById('fileInfo').innerText = `Đã nạp: ${f.name} (${(f.size/1024).toFixed(2)} KB)`;
+        document.getElementById('downloadBtn').style.display = 'none';
+    };
+    r.readAsArrayBuffer(f);
+}
+
+function patchFeature(feat) {
+    if (!fileBuf) return alert("Vui lòng chọn file gốc trước!");
+    const hexTarget = PATCH_LIST[feat];
+    if (!hexTarget) return alert("Không có mẫu cho tính năng này!");
+
+    try {
+        const bytes = new Uint8Array(fileBuf);
+        const patchBytes = _hexToBytes(hexTarget);
+        const searchBytes = _hexToBytes(SEARCH_HEX);
+
+        const foundPos = findPattern(bytes, searchBytes);
+        if (foundPos === -1) return alert("❌ Không tìm thấy mẫu trong file!");
+
+        for (let j = 0; j < patchBytes.length; j++) bytes[foundPos + j] = patchBytes[j];
+
+        const addr = 0x7148;
+        if (addr + patchBytes.length > bytes.length) return alert("Địa chỉ 0x7148 vượt quá dung lượng file!");
+        for (let j = 0; j < patchBytes.length; j++) bytes[addr + j] = patchBytes[j];
+
+        const blob = new Blob([bytes], { type: 'application/octet-stream' });
+        const url = URL.createObjectURL(blob);
+        const a = document.getElementById('downloadBtn');
+        a.href = url; a.download = fileName; a.style.display = 'block';
+        a.innerText = `TẢI FILE ĐÃ PATCH (${feat.toUpperCase()})`;
+
+        alert(`✅ PATCH ${feat.toUpperCase()} THÀNH CÔNG!\nĐã patch tại: 0x${foundPos.toString(16)} + 0x7148`);
+    } catch (e) {
+        alert("❌ LỖI: " + e.message);
+    }
+}
+
+// ==========================================
+// TAB 2: QUẢN LÝ THIẾT BỊ
+// ==========================================
+function loadDeviceList() {
+    const box = document.getElementById('deviceListBox');
+    box.innerHTML = `<div class="manage-row"><span>Thiết bị này: ${devId ? devId.substring(0,16) + '...' : 'Đang tải'}</span><span style="color:#00ff88;">ĐANG DÙNG</span></div>`;
+}
+
+function logoutDevice() {
+    if (!confirm("Đăng xuất thiết bị này?\nKey sẽ được giải phóng cho thiết bị khác dùng.")) return;
+    localStorage.removeItem("THIEN_AUTO_LOGIN");
+    alert("Đã đăng xuất! Web sẽ quay về màn hình nhập Key.");
+    location.reload();
+}
+
+// Cập nhật danh sách khi mở tab Quản Lý
+document.querySelectorAll('.tab-btn')[1].addEventListener('click', loadDeviceList);
+
+// Ẩn splash sau 2s
+setTimeout(() => {
+    const s = document.getElementById('splash');
+    if (s) {
+        s.style.opacity = '0';
+        setTimeout(() => s.style.display = 'none', 500);
+    }
+}, 2000);
+</script>
+</body>
+</html>
